@@ -217,5 +217,7 @@ part 2 stuff:
 
 "please show each characteristic on a different graph"
 
+"modify the code to ask the user for two characteristics, and to plot those on the same graph with the x axis representing time and the y axes representing the two characteristics."
+
 ```
 
