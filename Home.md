@@ -45,9 +45,177 @@ part one stuff:
 
 insert screenshots here
 
+```
+
+import pandas as pd
+
+def get_unique_water_quality_locations(file_path):
+    """
+    Accesses a CSV database, filters for water quality sites, and displays
+    their unique location information.
+
+    Args:
+        file_path (str): The path to the CSV file containing station data.
+    """
+    try:
+        df = pd.read_csv(file_path)
+
+        # --- IMPORTANT: Please inspect your '/content/station.csv' file
+        # to identify the correct column names for filtering and location information. ---
+
+        # 1. Identify the column that indicates the 'type' of site
+        #    and the value that represents 'Water Quality'.
+        #    Common column names might be 'site_type', 'type', 'category', 'description', 'station_type', 'purpose'.
+        #    Common values might be 'Water Quality', 'WQ', 'Environmental Monitoring', 'Stream Gauge', etc.
+        #
+        #    Replace 'YOUR_SITE_TYPE_COLUMN_NAME' with the actual column name from your CSV.
+        #    Replace 'YOUR_WATER_QUALITY_VALUE' with the actual value used to identify water quality sites.
+        #    Example: site_type_column_name = 'station_type'
+        #             water_quality_value = 'Water Quality Monitoring'
+        site_type_column_name = 'station_type' # Placeholder: Please update this!
+        water_quality_value = 'Water Quality'  # Placeholder: Please update this!
+
+        # Filtering logic:
+        # We will attempt to filter if the column exists and contains the specified value.
+        water_quality_sites_df = pd.DataFrame()
+        if site_type_column_name in df.columns:
+            # Using .str.contains for a more flexible match (case-insensitive)
+            # If you need an exact match, use: df[df[site_type_column_name] == water_quality_value]
+            water_quality_sites_df = df[df[site_type_column_name].str.contains(water_quality_value, case=False, na=False)]
+
+            if water_quality_sites_df.empty:
+                print(f"Warning: No sites found matching '{water_quality_value}' in column '{site_type_column_name}'.")
+                print("If this is unexpected, please verify the column name and value in your CSV.")
+                print("Proceeding to display unique locations from all available sites.")
+                display_df = df
+            else:
+                print(f"Found {len(water_quality_sites_df)} water quality sites.")
+                display_df = water_quality_sites_df
+        else:
+            print(f"Warning: Column '{site_type_column_name}' not found in the CSV. Cannot filter for water quality sites.")
+            print("Proceeding to display unique locations from all available sites.")
+            display_df = df
+
+        # 2. Identify the columns that contain location information.
+        #    Common column names might be 'site_name', 'latitude', 'longitude', 'address', 'location_description'.
+        #    Replace these placeholders with the actual column names from your CSV.
+        location_columns = [
+            'station_name', # Placeholder: Please update this!
+            'latitude',     # Placeholder: Please update this!
+            'longitude'     # Placeholder: Please update this!
+            # Add or remove columns as needed, e.g., 'address', 'city', 'state'
+        ]
+
+        # Filter out location columns that do not exist in the DataFrame
+        existing_location_columns = [col for col in location_columns if col in display_df.columns]
+
+        if not existing_location_columns:
+            print("Error: No valid location columns found after checking your specified columns.")
+            print("Please ensure at least one of your specified `location_columns` exists in the CSV.")
+            print("The available columns in your CSV are:", df.columns.tolist())
+            return
+
+        # Select location information and drop duplicates
+        unique_locations = display_df[existing_location_columns].drop_duplicates()
+
+        if unique_locations.empty:
+            print("No unique location information found.")
+        else:
+            print("\nUnique Water Quality Site Locations:")
+            # Using to_string to print the entire DataFrame without truncation
+            print(unique_locations.to_string(index=False))
+
+    except FileNotFoundError:
+        print(f"Error: The file '{file_path}' was not found.")
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+# To use this function, call it with the path to your CSV file.
+# For example:
+# get_unique_water_quality_locations('/content/station.csv')
+
+```
+
+```
+
+import pandas as pd
+import folium
+
+# Load the station data
+try:
+    df = pd.read_csv('/content/station.csv')
+    print("Successfully loaded /content/station.csv")
+except FileNotFoundError:
+    print("Error: The file '/content/station.csv' was not found.")
+    df = pd.DataFrame() # Create an empty DataFrame to prevent errors
+except Exception as e:
+    print(f"An error occurred while loading the CSV: {e}")
+    df = pd.DataFrame()
+
+```
+
+```
+
+# Identify potential latitude and longitude columns
+lat_cols = ['latitude', 'lat', 'station_latitude', 'LatitudeMeasure']
+lon_cols = ['longitude', 'lon', 'station_longitude', 'LongitudeMeasure']
+
+latitude_col = None
+longitude_col = None
+
+for col in lat_cols:
+    if col in df.columns:
+        latitude_col = col
+        break
+
+for col in lon_cols:
+    if col in df.columns:
+        longitude_col = col
+        break
+
+if latitude_col and longitude_col:
+    # Drop rows where latitude or longitude are missing
+    df_map = df.dropna(subset=[latitude_col, longitude_col]).copy()
+
+    if not df_map.empty:
+        # Get the approximate center of the stations for initial map view
+        center_lat = df_map[latitude_col].mean()
+        center_lon = df_map[longitude_col].mean()
+
+        # Create a folium map centered around the average location
+        station_map = folium.Map(location=[center_lat, center_lon], zoom_start=6)
+
+        # Add markers for each station
+        for index, row in df_map.iterrows():
+            popup_text = f"Station: {row.get('MonitoringLocationName', 'N/A')}<br>Lat: {row[latitude_col]:.2f}<br>Lon: {row[longitude_col]:.2f}"
+            folium.Marker(
+                location=[row[latitude_col], row[longitude_col]],
+                popup=popup_text,
+                tooltip=row.get('MonitoringLocationName', 'Station')
+            ).add_to(station_map)
+
+        # Display the map
+        display(station_map)
+        print(f"Map created with {len(df_map)} stations using '{latitude_col}' and '{longitude_col}' columns.")
+    else:
+        print("No valid latitude and longitude data found after dropping missing values.")
+else:
+    print("Could not find suitable latitude and/or longitude columns in the dataset.")
+    print("Available columns:", df.columns.tolist())
+    print("Please ensure your CSV has columns like 'latitude' and 'longitude' or similar.")
+
+```
+
 
 part 2 stuff:
 
 "generate a python function that accesses the database, filters for a desired water quality characteristic, and plots the results"
 
 "each site should be represented as a separate line with a different color, where the y axis represents the measured values, and the x axis represents time"
+
+"please use CharacteristicName column for the characteristics we would like to plot."
+
+"please show each characteristic on a different graph"
+
+```
+
