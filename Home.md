@@ -1,6 +1,6 @@
-# Laboratory Report for Lab 8 of BAE305 Spring 2026
+# Laboratory Report for Lab 9 of BAE305 Spring 2026
 
-# Lab 8 – Take Control: The PID Feedback Controller
+# Lab 9 – Python and AI
 
 By: Evie Hamilton and Cami Morgan
 
