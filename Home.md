@@ -219,6 +219,13 @@ part 2 stuff:
 
 "modify the code to ask the user for two characteristics, and to plot those on the same graph with the x axis representing time and the y axes representing the two characteristics."
 
+"do not average the value of each characteristic per date"
+
+"please generate a python function that accesses the database, filters for a desired water quality characteristic, and plots the results. each site should be represented as a separate line with a different color, where the y axis represents the measured values and the x axis represents time."
+
+"
+modify the code such that the user can ask for two characteristics at the same time. please use dots for the first characteristic, and x's for the second characteristic."
+
 ```
 
 # Example usage: Replace 'YOUR_CHARACTERISTIC_1_NAME' and 'YOUR_CHARACTERISTIC_2_NAME' with desired characteristics
