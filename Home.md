@@ -50,3 +50,4 @@ part 2 stuff:
 
 "generate a python function that accesses the database, filters for a desired water quality characteristic, and plots the results"
 
+"each site should be represented as a separate line with a different color, where the y axis represents the measured values, and the x axis represents time"
