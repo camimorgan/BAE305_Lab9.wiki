@@ -228,6 +228,10 @@ modify the code such that the user can ask for two characteristics at the same t
 
 "please make the same type of graph as you did when there was only one characteristic plotted against time. the only thing that needs to change is to have two characteristics plotted, not just one."
 
+"each site should be represented as a separate line with a different color. all lines for characteristic 1 should have circles over them, and all lines for characteristic 2 should have x's over them on the graph."
+
+"do not plot non-numbers, and clean the data if needed."
+
 ```
 
 # Example usage: Replace 'YOUR_CHARACTERISTIC_1_NAME' and 'YOUR_CHARACTERISTIC_2_NAME' with desired characteristics
