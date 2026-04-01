@@ -221,3 +221,14 @@ part 2 stuff:
 
 ```
 
+# Example usage: Replace 'YOUR_CHARACTERISTIC_1_NAME' and 'YOUR_CHARACTERISTIC_2_NAME' with desired characteristics
+plot_two_characteristics_time_series(
+    file_path='/content/narrowresult.csv',
+    characteristic_name1='Temperature, water', # e.g., 'Temperature'
+    characteristic_name2='Dissolved oxygen (DO)', # e.g., 'Dissolved oxygen (DO)'
+    characteristic_column_name='CharacteristicName',
+    value_column_name='ResultMeasureValue',
+    date_column_name='ActivityStartDate'
+)
+
+```
