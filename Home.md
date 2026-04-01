@@ -232,6 +232,14 @@ modify the code such that the user can ask for two characteristics at the same t
 
 "do not plot non-numbers, and clean the data if needed."
 
+"i do not see x's on the data points corresponding with characteristic 2."
+
+"this graph is not showing me the lines to connect each data point corresponding to a specific site."
+
+"Update the plot to connect observations for each site using the linestyle parameter"
+
+"please make the x's for characteristic 2 in the same color as it's corresponding line."
+
 ```
 
 # Example usage: Replace 'YOUR_CHARACTERISTIC_1_NAME' and 'YOUR_CHARACTERISTIC_2_NAME' with desired characteristics
@@ -245,3 +253,24 @@ plot_two_characteristics_time_series(
 )
 
 ```
+
+```
+
+plot_two_characteristics_time_series(
+    file_path='/content/narrowresult.csv',
+    characteristic_name1='Temperature, water',
+    characteristic_name2='Dissolved oxygen (DO)',
+    characteristic_column_name='CharacteristicName',
+    value_column_name='ResultMeasureValue',
+    date_column_name='ActivityStartDate',
+    site_id_column_name='MonitoringLocationIdentifier'
+)
+
+```
+
+
+
+part 3 stuff:
+
+
+
